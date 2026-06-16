@@ -23,7 +23,8 @@ New-Item -ItemType Directory -Force -Path $cmdDir | Out-Null
 
 $targets = @(
   @{ From = "journeys-e2e.md";             To = (Join-Path $cmdDir "journeys-e2e.md") },
-  @{ From = "e2e-journey-test-prompt.md";  To = (Join-Path $claude "e2e-journey-test-prompt.md") }
+  @{ From = "e2e-journey-test-prompt.md";  To = (Join-Path $claude "e2e-journey-test-prompt.md") },
+  @{ From = "security-and-prod-mock.md";   To = (Join-Path $claude "security-and-prod-mock.md") }
 )
 
 foreach ($t in $targets) {

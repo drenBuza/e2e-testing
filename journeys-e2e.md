@@ -1,6 +1,6 @@
 ---
 description: Discover user journeys, let me pick, then generate & run Playwright E2E (frontend + backend) with automatic stack-up/tear-down
-argument-hint: [optional area, e.g. "invoicing"] [--ui Frontend Quality layer] [--ui-deep adds heavy CDP coverage/memory checks]
+argument-hint: [optional area, e.g. "invoicing"] [--ui Frontend Quality layer] [--ui-deep adds heavy CDP coverage/memory checks] [--security authenticated security + IDOR pass]
 allowed-tools: mcp__gitnexus, Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -84,6 +84,20 @@ H. **Coverage-completeness gate (before declaring done):** reconcile the full Ph
    the tests that now exist. Build a coverage matrix — every journey → test file, or `UNCOVERED`. For each
    UNCOVERED journey either add the test now or get my explicit sign-off to defer it (record deferred ones
    in CLAUDE.md as known gaps). Do not report success while any in-scope journey is silently untested.
+
+═══════════════════════════════════════════════════════════════════════════
+PHASE 3 — SECURITY PASS  (only if `--security` was passed)
+═══════════════════════════════════════════════════════════════════════════
+Follow `.claude/security-and-prod-mock.md` for full detail. Reuse the Phase-2 stack + storageState
+(do NOT re-login per spec — it exhausts auth rate-limiters). Generate `e2e/security/*.security.spec.ts`
+covering the security matrix: authN-enforced, RBAC, IDOR/BOLA read+write, the create-as-owner→cross-access
+IDOR sweep (+ one dependency chain), register privilege-escalation, mass-assignment, JWT tamper,
+refresh-token rotation, rate-limit, injection sanity, security headers, CORS, and (probe/characterize)
+SSRF + file-upload + enumeration. Pair every deny test with an **owner positive control**. A failing
+security test = a real weakness: STOP and report (severity, evidence, root cause, fix, verification) —
+common root causes + fix shapes are in the reference. Run a dependency CVE scan (`npm audit`,
+`dotnet list package --vulnerable`). State honestly what remains untested — never claim "pen-test immune".
+Optionally stand up the **prod-mock** (isolated DB + externals stubbed behind a flag + CI gate) per the reference.
 
 CONSTRAINTS
 - Playwright is the only pre-approved install. No other new packages without explicit approval.

@@ -25,6 +25,7 @@ install_file() {
 
 install_file "journeys-e2e.md"            "$REPO/.claude/commands/journeys-e2e.md"
 install_file "e2e-journey-test-prompt.md" "$REPO/.claude/e2e-journey-test-prompt.md"
+install_file "security-and-prod-mock.md"  "$REPO/.claude/security-and-prod-mock.md"
 
 echo ""
 echo "Done. Next: confirm GitNexus is indexed (npx gitnexus analyze), then run /journeys-e2e"

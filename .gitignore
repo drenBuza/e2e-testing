@@ -1,0 +1,14 @@
+# Dependencies (installed on demand by the skill, never committed)
+node_modules/
+
+# Playwright artifacts, if this repo is ever used to test itself
+test-results/
+playwright-report/
+playwright/.cache/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

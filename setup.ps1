@@ -3,7 +3,7 @@
   Install the e2e-testing skill (journeys-e2e command + reference) into a target repo.
 .EXAMPLE
   powershell -File setup.ps1 -RepoPath .
-  powershell -File setup.ps1 -RepoPath C:\Users\dreni\repos\my-app -Force
+  powershell -File setup.ps1 -RepoPath C:\path\to\my-app -Force
 #>
 param(
   [string]$RepoPath = ".",
